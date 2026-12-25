@@ -497,7 +497,7 @@ const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMont
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 const nights=r=>Math.max(0,Math.round((Date.parse(r.checkout)-Date.parse(r.checkin))/86400000));
-const currencies=['USD','IDR','EGP'], statusNames={confirmed:'Terbooking',pending:'Menunggu',checkedin:'Check-in',completed:'Check-out',cancelled:'Dibatalkan'}, docNames={booking:'Booking Confirmation',invoice:'Invoice Tagihan',receipt:'Payment Receipt',registration:'Guest Registration'};
+const currencies=['USD','IDR','EGP'], statusNames={confirmed:'Terbooking',pending:'Menunggu',checkedin:'Check-in',completed:'Check-out',cancelled:'Dibatalkan'}, docNames={booking:'Booking Confirm',invoice:'Invoice Tagihan',receipt:'Payment Receipt',registration:'Guest Registration'};
 const methods=['Transfer Bank','Tunai','Kartu','Lainnya'];
 const catalogFactory=()=>({signatures:[],admins:[],sources:['Direct / WhatsApp','Referral','Walk-in'],methods:[...methods],banks:[]});
 function freshCatalog(s){return s?.catalog||catalogFactory()}
