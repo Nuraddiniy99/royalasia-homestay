@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "settings": {
+    "company": "ROYAL ASIA HOMESTAY",
+    "address": "Building 2 Blok 27 Floor 7 Flat, 22 Haebah Tower-Ismail Wahbah st, 9th District, Nasr City, Cairo - Egypt",
+    "phone": "+62 881 0106 60260",
+    "email": "toursroyalasia@gmail.com",
+    "admin": "",
+    "signature": "none",
+    "uploadedSignature": "",
+    "lang": "ID",
+    "docType": "booking",
+    "currency": "USD",
+    "rate": 50,
+    "guests": 1,
+    "status": "confirmed",
+    "paymentMethod": "Transfer Bank",
+    "bank": "",
+    "account": "",
+    "accountName": "",
+    "idrRate": "",
+    "egpRate": "",
+    "invoiceEquivalent": "none",
+    "dueDays": 0,
+    "guestDefault": "",
+    "checkinDefault": "",
+    "checkoutDefault": "",
+    "catalog": {
+      "signatures": [],
+      "admins": [],
+      "sources": [
+        "Direct / WhatsApp",
+        "Referral",
+        "Walk-in"
+      ],
+      "methods": [
+        "Transfer Bank",
+        "Tunai",
+        "Kartu",
+        "Lainnya"
+      ],
+      "banks": []
+    }
+  },
+  "seq": {
+    "res": 0,
+    "pay": 0,
+    "booking": 0,
+    "invoice": 0,
+    "receipt": 0,
+    "registration": 0
+  },
+  "reservations": [],
+  "payments": [],
+  "documents": []
+}
