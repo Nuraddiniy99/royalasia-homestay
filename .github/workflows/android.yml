@@ -1,32 +1,17 @@
-name: Build Royal Asia APK
-on:
-  push:
-    branches: [main, master]
-  workflow_dispatch:
-permissions:
-  contents: read
-jobs:
-  android:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        edition: [online, local]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          echo "sdk.dir=$sdk" > android-sdk.properties
+          if [[ ! -f "$sdk/platforms/android-36/android.jar" || ! -x "$sdk/build-tools/36.0.0/aapt2" ]]; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if [[ ! -x "$manager" ]]; then manager="$(command -v sdkmanager)"; fi
+            "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;36.0.0"
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          test -x "$sdk/build-tools/36.0.0/aapt2"
       - run: npm ci
       - name: Prepare Capacitor
         run: |
           node prepare.cjs ${{ matrix.edition }}
           npx cap add android
+          cp android-sdk.properties android/local.properties
           npx cap sync android
           for img in android/app/src/main/res/mipmap-*/*.png; do
             cp www/icons/icon-512.png "$img"
@@ -41,9 +26,9 @@ jobs:
             mkdir -p ~/.android
             echo "$OPTIONAL_KEY" | base64 -d > ~/.android/debug.keystore
           fi
-          bash gradlew :app:assembleDebug --no-daemon
+          bash gradlew :app:assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk ../RoyalAsia-${{ matrix.edition }}.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: RoyalAsia-${{ matrix.edition }}
           path: RoyalAsia-*.apk
